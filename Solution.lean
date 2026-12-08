@@ -27,24 +27,6 @@ open Nat Finset Set Filter
 
 namespace Erdos291
 
-/-- FIRST LEMMA (leading-digit congruence, `ZMod p` form): with
-`q = p ^ ⌊log_p n⌋` the largest power of `p` at most `n`, reducing
-`a n` mod `p` kills every term `L n / i` with `q ∤ i`, and the surviving
-terms `i = q * j` (`j ≤ k`, the leading base-`p` digit of `n`) contribute
-`(L n / q) * j⁻¹` each. Since `p ∤ L n / q`, the factor `L n / q` is a
-unit mod `p`, so `p ∣ a n` iff `p` divides the numerator of
-`H_k = 1 + ⋯ + 1/k` — the full `steinerberger_generalization` iff.
-
-TODO: prove this (the `p`-adic valuation bookkeeping: `v_p (L n) =
-⌊log_p n⌋`, so `v_p (L n / i) ≥ 1` iff `v_p i < ⌊log_p n⌋`, and
-`v_p (L n / q) = 0`). Wilms' Palomar entry PALOMAR-2026-11-28-000053
-already proves the resulting iff; see README.md. -/
-theorem a_mod_p_eq (n p : ℕ) (hp : p.Prime) (hpn : p ≤ n) :
-    let q := p ^ Nat.log p n;
-    let k := n / q;
-    (a n : ZMod p) = (L n / q : ZMod p) * ∑ j ∈ Finset.Icc 1 k, (j : ZMod p)⁻¹ := by
-  sorry
-
 /-- For `n = 2 * 3 ^ k` with `k ≥ 1`, `3` divides both `a n` and `L n`.
 Steinerberger's observation, specialized to `p = 3`. -/
 theorem three_dvd_a_and_L (k : ℕ) (hk : 1 ≤ k) :
@@ -101,7 +83,7 @@ theorem three_dvd_a_and_L (k : ℕ) (hk : 1 ≤ k) :
     exact ⟨t, by ring⟩
 
 /-- `parts.ii`: `gcd (a n) (L n) > 1` for infinitely many `n`. -/
-theorem erdos_291.parts.ii_proof :
+theorem erdos_291.parts.ii :
     { n : ℕ | Nat.gcd (a n) (L n) > 1 }.Infinite := by
   refine Set.infinite_of_injective_forall_mem
     (f := fun k : ℕ => 2 * 3 ^ (k + 1)) (fun x y h => ?_) fun k => ?_
