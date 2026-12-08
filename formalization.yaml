@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# DRAFT — not submitted. Palomar-style metadata for the Erdős 291 scaffold.
+# NOTE: the steinerberger_generalization variant is ALREADY proved in Palomar
+# (PALOMAR-2026-11-28-000053, Wilms); parts.ii is ALREADY proved in fc PR #8217
+# (laughingbear, open). This draft records the scaffold's own status only.
+version: "v0.4"
+project:
+  name: "Erdős Problem 291: Steinerberger's criterion for p ∣ (a_n, L_n)"
+  description: >-
+    A Lean 4 formalization of Steinerberger's observation on Erdős problem 291:
+    for n = 2·3^k (k ≥ 1), 3 divides both a_n and L_n, so gcd(a_n, L_n) > 1
+    for infinitely many n. Formalization of a known result; no new mathematics.
+  authors:
+    - name: "Sven Hardy Benson"
+      github: "svensonbenson"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Sven Hardy Benson"
+      github: "svensonbenson"
+  classification:
+    arxiv: ["math.NT"]
+    msc2020: ["11A05", "11B83"]
+  sources:
+    - title: "Erdős Problem 291"
+      authors: ["Thomas Bloom"]
+      contributors:
+        - name: "Stefan Steinerberger"
+          role: "observed the leading-digit criterion recorded on the problem page"
+      id: "https://www.erdosproblems.com/291"
+      type: "web conjecture list"
+      location: "https://www.erdosproblems.com/291"
+      relationship: "formalizes"
+      license: "unknown"
+      author_endorsement: "not-contacted"
+    - title: "Formal Conjectures: ErdosProblems/291.lean"
+      authors: ["The Formal Conjectures Authors"]
+      id: "google-deepmind/formal-conjectures@599cfdfc"
+      type: "formalization"
+      location: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/291.lean"
+      relationship: "other"
+      note: >-
+        Source of the Lean statement and of the definitions L and a, copied
+        verbatim (Apache License 2.0). The statement carries no proof there.
+      license: "Apache-2.0"
+      author_endorsement: "not-contacted"
+  related_formalizations:
+    - id: "https://github.com/google-deepmind/formal-conjectures/pull/8217"
+      relationship: "independent"
+      note: >-
+        A Lean proof of erdos_291.parts.ii by laughingbear, using the special
+        case p = 3, n = 2·3^k of the same idea. Open PR; this scaffold is an
+        independent re-derivation of the same public argument.
+    - id: "https://palomar-registry.org/entries/PALOMAR-2026-11-28-000053"
+      relationship: "independent"
+      note: >-
+        Wilms' Lean proof of erdos_291.variants.steinerberger_generalization
+        (the full leading-digit iff criterion), 0 sorries, comparator-confirmed.
+        The congruence lemma in Solution.lean is a stub pointing at that result.
+  status:
+    scope: >-
+      parts.ii proved in Solution.lean (pending Lean build check on this cell);
+      steinerberger_generalization stated, proof deferred to the existing
+      Wilms Palomar entry. parts.i (gcd = 1 infinitely often) is OPEN and
+      untouched.
+    sorry_count: 1
+    sorry_in_definitions: 0
+    axioms: []
+  methods:
+    - method: "agent"
+      models: ["Muse Spark"]
+  review:
+    status: "self-assessed"
+    reviewers: ["none"]
+  alignment:
+    namespace: "Erdos291"
+    statements:
+      - source: "Erdős Problem 291, parts.ii"
+        lean: "Erdos291.erdos_291.parts.ii_proof"
+        module: "Solution"
+        status: "proved"
+        note: "3 ∣ gcd(a_n, L_n) for n = 2·3^(k+1); the map k ↦ 2·3^(k+1) is injective."
+      - source: "Erdős Problem 291, Steinerberger's generalization"
+        lean: "Erdos291.erdos_291.variants.steinerberger_generalization"
+        module: "Challenge"
+        status: "unproved"
+        note: "Proved by Wilms in Palomar PALOMAR-2026-11-28-000053; not restated here."
